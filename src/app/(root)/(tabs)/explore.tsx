@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { FlatList, Text } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ExploreCard from "../../../../components/Explore/ExploreCard";
 import FilterTabs from "../../../../components/shared/FilterTabs";
@@ -33,11 +33,12 @@ export default function Explore() {
           <>
             <ScreenHeader title="Search for Your Ideal Home" />
             <Search />
-            <FilterTabs
-              title="Found 182 Apartments"
-              selected={selected}
-              setSelected={setSelected}
-            />
+            <View className="gap-4">
+              <Text className="text-black text-xl font-rubik-semibold">
+                Found 182 Apartments
+              </Text>
+              <FilterTabs selected={selected} setSelected={setSelected} />
+            </View>
           </>
         }
       />

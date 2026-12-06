@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { FlatList, Text } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Card from "../../../../components/Home/Card";
 import FeaturedCardsContainer from "../../../../components/Home/FeaturedCardsContainer";
 import Header from "../../../../components/Home/Header";
 import FilterTabs from "../../../../components/shared/FilterTabs";
 import Search from "../../../../components/shared/Search";
+import SectionTitle from "../../../../components/shared/SectionTitle";
 import { cards } from "../../../../constants/data";
 
 export default function Index() {
@@ -37,12 +38,10 @@ export default function Index() {
             <Header />
             <Search />
             <FeaturedCardsContainer />
-            <FilterTabs
-              title="Our Recommendations"
-              href={"/"}
-              selected={selected}
-              setSelected={setSelected}
-            />
+            <View className="gap-4">
+              <SectionTitle title="Our Recommendations" href={"/"} />
+              <FilterTabs selected={selected} setSelected={setSelected} />
+            </View>
           </>
         }
       />

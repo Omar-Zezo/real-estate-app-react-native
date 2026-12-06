@@ -1,12 +1,15 @@
+import { useRouter } from "expo-router";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import icons from "../../constants/icons";
 import images from "../../constants/images";
 import { FeaturedCardItems } from "../../interfaces";
 
 const FeaturedCard = ({ item }: { item: FeaturedCardItems }) => {
+  const router = useRouter();
+
   return (
     <TouchableOpacity
-      onPress={() => {}}
+      onPress={() => router.push(`/properties/knnk`)}
       className="w-[250px] h-[340px] rounded-3xl overflow-hidden"
     >
       <View className="flex-1 rounded-2xl">
