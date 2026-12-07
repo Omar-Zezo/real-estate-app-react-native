@@ -7,6 +7,8 @@ import { FeaturedCardItems } from "../../interfaces";
 const FeaturedCard = ({ item }: { item: FeaturedCardItems }) => {
   const router = useRouter();
 
+  const handleAddToFavorite = () => {};
+
   return (
     <TouchableOpacity
       onPress={() => router.push(`/properties/knnk`)}
@@ -46,7 +48,9 @@ const FeaturedCard = ({ item }: { item: FeaturedCardItems }) => {
                 {item.price}
               </Text>
 
-              <Image source={icons.heart} className="size-6" />
+              <TouchableOpacity onPress={handleAddToFavorite} hitSlop={10}>
+                <Image source={icons.heart} className="size-6" />
+              </TouchableOpacity>
             </View>
           </View>
         </View>

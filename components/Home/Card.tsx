@@ -1,10 +1,18 @@
+import { useRouter } from "expo-router";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import icons from "../../constants/icons";
 import { FeaturedCardItems } from "../../interfaces";
 
 const Card = ({ item }: { item: FeaturedCardItems }) => {
+  const router = useRouter();
+
+  const handleAddToFavorite = () => {};
+
   return (
-    <TouchableOpacity onPress={() => {}} className="w-[49%] rounded-xl">
+    <TouchableOpacity
+      onPress={() => router.push(`/properties/knnk`)}
+      className="w-[49%] rounded-xl"
+    >
       <View className="w-full py-4 px-3 gap-3 rounded-xl border border-primary-200">
         <View className="rounded-lg overflow-hidden">
           <Image
@@ -31,12 +39,13 @@ const Card = ({ item }: { item: FeaturedCardItems }) => {
             <Text className="text-primary-300 text-base font-rubik-semibold">
               {item.price}
             </Text>
-
-            <Image
-              source={icons.heart}
-              className="size-6"
-              tintColor="#8C8E98"
-            />
+            <TouchableOpacity onPress={handleAddToFavorite} hitSlop={10}>
+              <Image
+                source={icons.heart}
+                className="size-6"
+                tintColor="#8C8E98"
+              />
+            </TouchableOpacity>
           </View>
         </View>
       </View>
